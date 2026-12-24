@@ -1,11 +1,15 @@
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-language: "pt-BR"
-
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v3.json
+version: 3
+language: pt-BR
+inheritance: false
 reviews:
-  profile: "chill"
+  behavior:
+    profile: chill
   auto_review:
     enabled: true
     drafts: false
-    base_branches:
-      - "^main$"
-    incremental_reviews: true
+    incremental_review: true
+  output: {}
+  tools: {}
+fun:
+  tone_instructions: ""
