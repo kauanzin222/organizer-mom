@@ -18,4 +18,4 @@
 
 - [ ] Escopo restrito à task vinculada no Linear
 - [ ] Nenhum dado pessoal ou sensível incluído no código ou nos commits
-- [ ] Revisão automática do CodeRabbit verificada
+- [ ] Diff e critérios de aceite revisados antes do merge

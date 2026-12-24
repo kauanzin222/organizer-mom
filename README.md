@@ -19,7 +19,7 @@ Aplicativo desktop offline (Windows) e open-source para organizar contas da casa
 
 ## Roadmap
 
-- [ ] **M0 — Fundação, Arquitetura e Design:** repositório público, CodeRabbit, modelagem UML (Casos de Uso, DER e Classes), scaffold Electron + Drizzle/SQLite, primeiro instalador `.exe` e telas do M1 validadas.
+- [ ] **M0 — Fundação, Arquitetura e Design:** repositório público, modelagem UML (Casos de Uso, DER e Classes), scaffold Electron + Drizzle/SQLite, primeiro instalador `.exe` e telas do M1 validadas.
 - [ ] **M1 — Boletos, Financiamentos, Categorias, Grupos, Tela Inicial e Backup:** grupos (`Casa`, `Caminhão` e expansível), categorias, contas avulsas/recorrentes/parceladas, resumo mensal e backup local.
 - [ ] **M2 — Cartões de Crédito, Faturas e Parcelamentos:** cadastro de cartões, lançamentos com parcelamento automático `Nx` e item genérico para gastos miúdos da fatura.
 - [ ] **M3 — Abastecimentos e Relatórios Casa × Caminhão:** registro de abastecimentos integrado às faturas sem contagem dupla e filtros/resumos por período e grupo.
