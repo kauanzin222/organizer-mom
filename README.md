@@ -52,7 +52,7 @@ Ambos os comandos rodam com `--publish never`, sem publicar artefatos automatica
 ## Instalação e dados locais no Windows
 
 1. Baixe ou gere o instalador `Minhas-Contas-Setup-<versão>.exe` e execute-o com um duplo clique.
-2. A instalação é **one-click por usuário** em `%LOCALAPPDATA%\Programs\Minhas Contas`, sem exigir permissão de administrador (sem janela de UAC).
+2. A instalação é **one-click por usuário** em `%LOCALAPPDATA%\Programs\organizer-mom`, sem exigir permissão de administrador (sem janela de UAC).
 3. O instalador cria automaticamente o atalho **Minhas Contas** na Área de Trabalho e no Menu Iniciar e abre o aplicativo ao finalizar.
 4. Após instalado, o aplicativo funciona **100% offline**, sem conexão com a internet ou serviços externos.
 
