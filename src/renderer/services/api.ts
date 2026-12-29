@@ -14,5 +14,7 @@ export const api: MinhasContasApi = {
   system: {
     getAppInfo: () => getApi().system.getAppInfo(),
     ping: (input) => getApi().system.ping(input),
+    getDbHealth: () => getApi().system.getDbHealth(),
+    getStorageInfo: () => getApi().system.getStorageInfo(),
   },
 };
