@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Minhas Contas — aplicativo desktop offline para organizar contas da casa, caminhão, financiamentos, cartões e abastecimentos.",
   "main": "./out/main/index.js",
+  "author": "Kauã Cardoso",
   "license": "MIT",
   "scripts": {
     "dev": "electron-vite dev",
@@ -14,7 +15,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "dist:dir": "electron-vite build && electron-builder --win --dir --publish never",
+    "dist:win": "electron-vite build && electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
@@ -31,6 +34,7 @@
     "@vitejs/plugin-react": "^6.4.0",
     "drizzle-kit": "^0.31.11",
     "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",

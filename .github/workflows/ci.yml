@@ -36,3 +36,44 @@ jobs:
 
       - name: Run build
         run: npm run build
+
+  package-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows NSIS installer
+        run: npm run dist:win
+
+      - name: Verify packaged artifacts
+        shell: pwsh
+        run: |
+          $installers = Get-ChildItem -Path "release" -Filter "Minhas-Contas-Setup-*.exe" -File -ErrorAction SilentlyContinue
+          if (-not $installers -or $installers.Count -eq 0) {
+            throw "Instalador NSIS não encontrado em release/Minhas-Contas-Setup-*.exe"
+          }
+
+          $requiredPaths = @(
+            "release/win-unpacked/resources/drizzle/meta/_journal.json",
+            "release/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds/win32-x64.node"
+          )
+
+          foreach ($path in $requiredPaths) {
+            if (-not (Test-Path -Path $path -PathType Leaf)) {
+              throw "Artefato obrigatório não encontrado: $path"
+            }
+          }
+
+          Write-Host "Instalador encontrado: $($installers[0].FullName)"
+          Write-Host "Artefatos obrigatórios verificados com sucesso."

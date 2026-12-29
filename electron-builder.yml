@@ -1,0 +1,31 @@
+appId: com.organizermom.minhascontas
+productName: Minhas Contas
+directories:
+  output: release
+npmRebuild: false
+asar: true
+asarUnpack:
+  - node_modules/better-sqlite3/**
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: drizzle
+    to: drizzle
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "Minhas-Contas-Setup-${version}.${ext}"
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Minhas Contas
+  uninstallDisplayName: Minhas Contas
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
