@@ -1,3 +1,7 @@
-// Camada de infraestrutura de banco local (Drizzle ORM + better-sqlite3):
-// abrigará schema.ts, database-client.ts e migration-runner.ts na task PRJ-7.
-export {};
+export {
+  DatabaseClient,
+  type DrizzleDatabase,
+  type DrizzleTransaction,
+} from './database-client';
+export { MigrationRunner } from './migration-runner';
+export * as schema from './schema';

@@ -1,0 +1,1343 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "aef43144-aae4-4bdc-9924-00db741bbf72",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "banks": {
+      "name": "banks",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "color_token": {
+          "name": "color_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "banks_name_unique": {
+          "name": "banks_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_banks_name_not_empty": {
+          "name": "chk_banks_name_not_empty",
+          "value": "length(trim(name)) > 0"
+        },
+        "chk_banks_color_token": {
+          "name": "chk_banks_color_token",
+          "value": "color_token IN ('blue', 'amber', 'emerald', 'rose', 'violet', 'slate', 'cyan', 'orange')"
+        }
+      }
+    },
+    "bill_series": {
+      "name": "bill_series",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bank_id": {
+          "name": "bank_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "default_amount_cents": {
+          "name": "default_amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "due_day": {
+          "name": "due_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "total_installments": {
+          "name": "total_installments",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "start_installment": {
+          "name": "start_installment",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_bill_series_active_kind": {
+          "name": "idx_bill_series_active_kind",
+          "columns": [
+            "is_active",
+            "kind"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "bill_series_category_id_categories_id_fk": {
+          "name": "bill_series_category_id_categories_id_fk",
+          "tableFrom": "bill_series",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "bill_series_bank_id_banks_id_fk": {
+          "name": "bill_series_bank_id_banks_id_fk",
+          "tableFrom": "bill_series",
+          "tableTo": "banks",
+          "columnsFrom": [
+            "bank_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_bill_series_kind": {
+          "name": "chk_bill_series_kind",
+          "value": "kind IN ('installment', 'recurring')"
+        },
+        "chk_bill_series_default_amount_cents": {
+          "name": "chk_bill_series_default_amount_cents",
+          "value": "default_amount_cents >= 0"
+        },
+        "chk_bill_series_due_day": {
+          "name": "chk_bill_series_due_day",
+          "value": "due_day BETWEEN 1 AND 31"
+        },
+        "chk_bill_series_is_active": {
+          "name": "chk_bill_series_is_active",
+          "value": "is_active IN (0, 1)"
+        },
+        "chk_bill_series_installments_consistency": {
+          "name": "chk_bill_series_installments_consistency",
+          "value": "(kind = 'installment' AND total_installments IS NOT NULL AND total_installments >= 2 AND start_installment IS NOT NULL AND start_installment BETWEEN 1 AND total_installments) OR (kind = 'recurring' AND total_installments IS NULL AND start_installment IS NULL)"
+        }
+      }
+    },
+    "bills": {
+      "name": "bills",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "series_id": {
+          "name": "series_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bank_id": {
+          "name": "bank_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "due_date": {
+          "name": "due_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reference_month": {
+          "name": "reference_month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'pending'"
+        },
+        "paid_at": {
+          "name": "paid_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "installment_number": {
+          "name": "installment_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "total_installments": {
+          "name": "total_installments",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_bills_month_status": {
+          "name": "idx_bills_month_status",
+          "columns": [
+            "reference_month",
+            "status"
+          ],
+          "isUnique": false
+        },
+        "idx_bills_due_date": {
+          "name": "idx_bills_due_date",
+          "columns": [
+            "due_date"
+          ],
+          "isUnique": false
+        },
+        "idx_bills_category_month": {
+          "name": "idx_bills_category_month",
+          "columns": [
+            "category_id",
+            "reference_month"
+          ],
+          "isUnique": false
+        },
+        "idx_bills_series_id": {
+          "name": "idx_bills_series_id",
+          "columns": [
+            "series_id"
+          ],
+          "isUnique": false
+        },
+        "uq_bills_series_installment": {
+          "name": "uq_bills_series_installment",
+          "columns": [
+            "series_id",
+            "installment_number"
+          ],
+          "isUnique": true,
+          "where": "series_id IS NOT NULL AND installment_number IS NOT NULL"
+        },
+        "uq_bills_series_month": {
+          "name": "uq_bills_series_month",
+          "columns": [
+            "series_id",
+            "reference_month"
+          ],
+          "isUnique": true,
+          "where": "series_id IS NOT NULL AND installment_number IS NULL"
+        }
+      },
+      "foreignKeys": {
+        "bills_series_id_bill_series_id_fk": {
+          "name": "bills_series_id_bill_series_id_fk",
+          "tableFrom": "bills",
+          "tableTo": "bill_series",
+          "columnsFrom": [
+            "series_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        },
+        "bills_category_id_categories_id_fk": {
+          "name": "bills_category_id_categories_id_fk",
+          "tableFrom": "bills",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "bills_bank_id_banks_id_fk": {
+          "name": "bills_bank_id_banks_id_fk",
+          "tableFrom": "bills",
+          "tableTo": "banks",
+          "columnsFrom": [
+            "bank_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_bills_amount_cents": {
+          "name": "chk_bills_amount_cents",
+          "value": "amount_cents >= 0"
+        },
+        "chk_bills_status": {
+          "name": "chk_bills_status",
+          "value": "status IN ('pending', 'paid')"
+        },
+        "chk_bills_paid_at_consistency": {
+          "name": "chk_bills_paid_at_consistency",
+          "value": "(status = 'paid' AND paid_at IS NOT NULL) OR (status = 'pending' AND paid_at IS NULL)"
+        },
+        "chk_bills_installment_consistency": {
+          "name": "chk_bills_installment_consistency",
+          "value": "(installment_number IS NULL AND total_installments IS NULL) OR (installment_number IS NOT NULL AND total_installments IS NOT NULL AND installment_number BETWEEN 1 AND total_installments)"
+        }
+      }
+    },
+    "card_invoices": {
+      "name": "card_invoices",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "credit_card_id": {
+          "name": "credit_card_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reference_month": {
+          "name": "reference_month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closing_date": {
+          "name": "closing_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "due_date": {
+          "name": "due_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'open'"
+        },
+        "paid_at": {
+          "name": "paid_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "paid_bank_id": {
+          "name": "paid_bank_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_card_invoices_card_month": {
+          "name": "uq_card_invoices_card_month",
+          "columns": [
+            "credit_card_id",
+            "reference_month"
+          ],
+          "isUnique": true
+        },
+        "idx_card_invoices_month_status": {
+          "name": "idx_card_invoices_month_status",
+          "columns": [
+            "reference_month",
+            "status"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "card_invoices_credit_card_id_credit_cards_id_fk": {
+          "name": "card_invoices_credit_card_id_credit_cards_id_fk",
+          "tableFrom": "card_invoices",
+          "tableTo": "credit_cards",
+          "columnsFrom": [
+            "credit_card_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "card_invoices_paid_bank_id_banks_id_fk": {
+          "name": "card_invoices_paid_bank_id_banks_id_fk",
+          "tableFrom": "card_invoices",
+          "tableTo": "banks",
+          "columnsFrom": [
+            "paid_bank_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_card_invoices_status": {
+          "name": "chk_card_invoices_status",
+          "value": "status IN ('open', 'closed', 'paid')"
+        },
+        "chk_card_invoices_paid_consistency": {
+          "name": "chk_card_invoices_paid_consistency",
+          "value": "(status = 'paid' AND paid_at IS NOT NULL) OR (status IN ('open', 'closed') AND paid_at IS NULL AND paid_bank_id IS NULL)"
+        }
+      }
+    },
+    "card_transactions": {
+      "name": "card_transactions",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "invoice_id": {
+          "name": "invoice_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "transaction_date": {
+          "name": "transaction_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_generic_other": {
+          "name": "is_generic_other",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "installment_group_id": {
+          "name": "installment_group_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "installment_number": {
+          "name": "installment_number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "total_installments": {
+          "name": "total_installments",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "idx_card_transactions_invoice": {
+          "name": "idx_card_transactions_invoice",
+          "columns": [
+            "invoice_id"
+          ],
+          "isUnique": false
+        },
+        "idx_card_transactions_category": {
+          "name": "idx_card_transactions_category",
+          "columns": [
+            "category_id"
+          ],
+          "isUnique": false
+        },
+        "idx_card_transactions_installment_group": {
+          "name": "idx_card_transactions_installment_group",
+          "columns": [
+            "installment_group_id"
+          ],
+          "isUnique": false,
+          "where": "installment_group_id IS NOT NULL"
+        }
+      },
+      "foreignKeys": {
+        "card_transactions_invoice_id_card_invoices_id_fk": {
+          "name": "card_transactions_invoice_id_card_invoices_id_fk",
+          "tableFrom": "card_transactions",
+          "tableTo": "card_invoices",
+          "columnsFrom": [
+            "invoice_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "cascade"
+        },
+        "card_transactions_category_id_categories_id_fk": {
+          "name": "card_transactions_category_id_categories_id_fk",
+          "tableFrom": "card_transactions",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_card_transactions_amount_cents": {
+          "name": "chk_card_transactions_amount_cents",
+          "value": "amount_cents > 0"
+        },
+        "chk_card_transactions_is_generic_other": {
+          "name": "chk_card_transactions_is_generic_other",
+          "value": "is_generic_other IN (0, 1)"
+        },
+        "chk_card_transactions_installments_consistency": {
+          "name": "chk_card_transactions_installments_consistency",
+          "value": "(installment_number IS NULL AND total_installments IS NULL) OR (installment_number IS NOT NULL AND total_installments IS NOT NULL AND installment_number >= 1 AND total_installments >= 2 AND installment_number <= total_installments)"
+        }
+      }
+    },
+    "categories": {
+      "name": "categories",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "group_id": {
+          "name": "group_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "color_token": {
+          "name": "color_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_default": {
+          "name": "is_default",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "uq_categories_group_name": {
+          "name": "uq_categories_group_name",
+          "columns": [
+            "group_id",
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "categories_group_id_groups_id_fk": {
+          "name": "categories_group_id_groups_id_fk",
+          "tableFrom": "categories",
+          "tableTo": "groups",
+          "columnsFrom": [
+            "group_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_categories_is_default": {
+          "name": "chk_categories_is_default",
+          "value": "is_default IN (0, 1)"
+        },
+        "chk_categories_color_token": {
+          "name": "chk_categories_color_token",
+          "value": "color_token IN ('blue', 'amber', 'emerald', 'rose', 'violet', 'slate', 'cyan', 'orange')"
+        }
+      }
+    },
+    "credit_cards": {
+      "name": "credit_cards",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bank_id": {
+          "name": "bank_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "closing_day": {
+          "name": "closing_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "due_day": {
+          "name": "due_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "limit_cents": {
+          "name": "limit_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "color_token": {
+          "name": "color_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "credit_cards_name_unique": {
+          "name": "credit_cards_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "credit_cards_bank_id_banks_id_fk": {
+          "name": "credit_cards_bank_id_banks_id_fk",
+          "tableFrom": "credit_cards",
+          "tableTo": "banks",
+          "columnsFrom": [
+            "bank_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_credit_cards_closing_day": {
+          "name": "chk_credit_cards_closing_day",
+          "value": "closing_day BETWEEN 1 AND 31"
+        },
+        "chk_credit_cards_due_day": {
+          "name": "chk_credit_cards_due_day",
+          "value": "due_day BETWEEN 1 AND 31"
+        },
+        "chk_credit_cards_limit_cents": {
+          "name": "chk_credit_cards_limit_cents",
+          "value": "limit_cents IS NULL OR limit_cents >= 0"
+        },
+        "chk_credit_cards_color_token": {
+          "name": "chk_credit_cards_color_token",
+          "value": "color_token IN ('blue', 'amber', 'emerald', 'rose', 'violet', 'slate', 'cyan', 'orange')"
+        },
+        "chk_credit_cards_is_active": {
+          "name": "chk_credit_cards_is_active",
+          "value": "is_active IN (0, 1)"
+        }
+      }
+    },
+    "fuel_logs": {
+      "name": "fuel_logs",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reference_month": {
+          "name": "reference_month",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_cents": {
+          "name": "amount_cents",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment_method": {
+          "name": "payment_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "credit_card_id": {
+          "name": "credit_card_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "card_transaction_id": {
+          "name": "card_transaction_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "bill_id": {
+          "name": "bill_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "bank_id": {
+          "name": "bank_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "station": {
+          "name": "station",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "liters": {
+          "name": "liters",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "odometer_km": {
+          "name": "odometer_km",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "fuel_logs_card_transaction_id_unique": {
+          "name": "fuel_logs_card_transaction_id_unique",
+          "columns": [
+            "card_transaction_id"
+          ],
+          "isUnique": true
+        },
+        "fuel_logs_bill_id_unique": {
+          "name": "fuel_logs_bill_id_unique",
+          "columns": [
+            "bill_id"
+          ],
+          "isUnique": true
+        },
+        "idx_fuel_logs_month_category": {
+          "name": "idx_fuel_logs_month_category",
+          "columns": [
+            "reference_month",
+            "category_id"
+          ],
+          "isUnique": false
+        },
+        "idx_fuel_logs_month_direct": {
+          "name": "idx_fuel_logs_month_direct",
+          "columns": [
+            "reference_month",
+            "category_id"
+          ],
+          "isUnique": false,
+          "where": "card_transaction_id IS NULL AND bill_id IS NULL"
+        },
+        "idx_fuel_logs_date": {
+          "name": "idx_fuel_logs_date",
+          "columns": [
+            "date"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "fuel_logs_category_id_categories_id_fk": {
+          "name": "fuel_logs_category_id_categories_id_fk",
+          "tableFrom": "fuel_logs",
+          "tableTo": "categories",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "fuel_logs_credit_card_id_credit_cards_id_fk": {
+          "name": "fuel_logs_credit_card_id_credit_cards_id_fk",
+          "tableFrom": "fuel_logs",
+          "tableTo": "credit_cards",
+          "columnsFrom": [
+            "credit_card_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "fuel_logs_card_transaction_id_card_transactions_id_fk": {
+          "name": "fuel_logs_card_transaction_id_card_transactions_id_fk",
+          "tableFrom": "fuel_logs",
+          "tableTo": "card_transactions",
+          "columnsFrom": [
+            "card_transaction_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "fuel_logs_bill_id_bills_id_fk": {
+          "name": "fuel_logs_bill_id_bills_id_fk",
+          "tableFrom": "fuel_logs",
+          "tableTo": "bills",
+          "columnsFrom": [
+            "bill_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "fuel_logs_bank_id_banks_id_fk": {
+          "name": "fuel_logs_bank_id_banks_id_fk",
+          "tableFrom": "fuel_logs",
+          "tableTo": "banks",
+          "columnsFrom": [
+            "bank_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_fuel_logs_amount_cents": {
+          "name": "chk_fuel_logs_amount_cents",
+          "value": "amount_cents > 0"
+        },
+        "chk_fuel_logs_payment_method": {
+          "name": "chk_fuel_logs_payment_method",
+          "value": "payment_method IN ('credit_card', 'pix', 'debit', 'cash', 'boleto')"
+        },
+        "chk_fuel_logs_liters": {
+          "name": "chk_fuel_logs_liters",
+          "value": "liters IS NULL OR liters > 0"
+        },
+        "chk_fuel_logs_odometer_km": {
+          "name": "chk_fuel_logs_odometer_km",
+          "value": "odometer_km IS NULL OR odometer_km >= 0"
+        },
+        "chk_fuel_logs_payment_exclusivity": {
+          "name": "chk_fuel_logs_payment_exclusivity",
+          "value": "(payment_method = 'credit_card' AND credit_card_id IS NOT NULL AND card_transaction_id IS NOT NULL AND bill_id IS NULL) OR (payment_method = 'boleto' AND bill_id IS NOT NULL AND credit_card_id IS NULL AND card_transaction_id IS NULL) OR (payment_method IN ('pix', 'debit', 'cash') AND credit_card_id IS NULL AND card_transaction_id IS NULL AND bill_id IS NULL)"
+        }
+      }
+    },
+    "groups": {
+      "name": "groups",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "color_token": {
+          "name": "color_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "icon": {
+          "name": "icon",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "is_default": {
+          "name": "is_default",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "groups_name_unique": {
+          "name": "groups_name_unique",
+          "columns": [
+            "name"
+          ],
+          "isUnique": true
+        },
+        "groups_slug_unique": {
+          "name": "groups_slug_unique",
+          "columns": [
+            "slug"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "chk_groups_is_default": {
+          "name": "chk_groups_is_default",
+          "value": "is_default IN (0, 1)"
+        },
+        "chk_groups_color_token": {
+          "name": "chk_groups_color_token",
+          "value": "color_token IN ('blue', 'amber', 'emerald', 'rose', 'violet', 'slate', 'cyan', 'orange')"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
