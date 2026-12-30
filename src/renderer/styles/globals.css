@@ -1,7 +1,82 @@
 @import "tailwindcss";
 
+@theme {
+  /* Superfícies & neutros */
+  --color-bg-canvas: #F7F6F3;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-sidebar: #F5F5F4;
+  --color-bg-subtle-hover: #EAEAE7;
+  --color-text-primary: #1C1B1A;
+  --color-text-secondary: #4B4742;
+  --color-text-muted: #5E5B58;
+  --color-text-inverse: #FFFFFF;
+  --color-border-subtle: #E5E3DE;
+  --color-border-interactive: #C8C3B9;
+  --color-border-control: #8A8378;
+
+  /* Ação primária (Índigo Tinta AAA) & Sidebar ativa */
+  --color-action-primary: #3D4EAC;
+  --color-action-primary-hover: #324196;
+  --color-action-soft: #EEF0FA;
+  --color-action-soft-text: #2D3B8C;
+  --color-sidebar-active-bg: #E4E8F8;
+  --color-focus-ring: #3D4EAC;
+
+  /* Status financeiros (harmonizados ao papel quente, AAA) */
+  --color-status-paid-solid: #1B5E37;
+  --color-status-paid-bg: #E3EFE6;
+  --color-status-paid-text: #184F2C;
+  --color-status-paid-border: #A7D3B4;
+  --color-status-due-today-bg: #F6EAD0;
+  --color-status-due-today-text: #764505;
+  --color-status-due-today-border: #E4C583;
+  --color-status-due-today-accent: #9A5B06;
+  --color-status-due-today-hover: #FAF2E1;
+  --color-status-overdue-bg: #F7E1DE;
+  --color-status-overdue-text: #8A1F16;
+  --color-status-overdue-border: #E7ACA4;
+  --color-status-overdue-accent: #A3261B;
+  --color-status-overdue-hover: #FBF0EE;
+  --color-status-pending-bg: #F0EFEA;
+  --color-status-pending-text: #44403C;
+  --color-status-pending-border: #D6D2C9;
+
+  /* Cores dos 8 grupos + hovers de Casa/Caminhão */
+  --color-group-emerald: #047857;
+  --color-group-emerald-hover: #ECF6F2;
+  --color-group-blue: #0369A1;
+  --color-group-blue-hover: #EAF3FA;
+  --color-group-amber: #A16207;
+  --color-group-rose: #BE185D;
+  --color-group-violet: #86198F;
+  --color-group-slate: #57534E;
+  --color-group-cyan: #0E7490;
+  --color-group-orange: #C2410C;
+
+  /* Tipografia, containers e raios */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --container-sidebar: 260px;
+  --container-content: 1040px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-bg-canvas text-text-primary font-sans text-base antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular-money {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
   }
 }
